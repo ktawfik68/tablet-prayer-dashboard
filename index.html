@@ -38,6 +38,48 @@ body.saver-view #displayContent>.sleep-saver{display:block!important}
 .saver-temp{font-size:42px;color:#cbd9e7;margin-top:12px}
 body.saver-view .screen-nav{display:none}
 @media(max-width:650px){.saver-clock{font-size:72px}.saver-temp{font-size:32px}}
+
+/* Landscape dashboard: CSS only, preserves portrait and audio. */
+@media (orientation:landscape){
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto;grid-column-gap:20px;grid-row-gap:8px;padding:12px 32px;min-height:100vh;align-content:center}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) .top{grid-column:1 / 3;grid-row:1}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) #forecast{grid-column:1 / 3;grid-row:2;margin:0}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) #clock{grid-column:1;grid-row:3;font-size:10vw;line-height:1.1;margin:0;white-space:nowrap;align-self:center}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) #next{grid-column:1;grid-row:4;margin:0;padding:10px}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) .count{font-size:6.5vw;margin:2px 0}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) #prayers{grid-column:2;grid-row:3 / 5;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:7px;align-self:stretch}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) .prayer{padding:8px 3px;display:flex;flex-direction:column;justify-content:center}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) .bottom{grid-column:1 / 3;grid-row:5;margin:0}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) .settings{grid-column:1 / 3;grid-row:7}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) .status{grid-column:1 / 3;grid-row:6;margin:0}
+body.weather-view main{padding:12px 32px}
+body.weather-view .weather-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-gap:12px 20px;align-items:center;padding:0}
+.wx-place{grid-column:1 / 3;grid-row:1}
+.wx-clock{grid-column:1;grid-row:2;font-size:9vw;margin:0;white-space:nowrap}
+.wx-current{grid-column:1;grid-row:3;font-size:9vw}
+.wx-description{grid-column:1;grid-row:4;margin:0;font-size:18px}
+.wx-week{grid-column:2;grid-row:2 / 4;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:5px;margin:0}
+.wx-week .forecast-day{padding:7px 2px;font-size:13px}
+.wx-next{grid-column:2;grid-row:4;padding:12px 5px;margin:0}
+.wx-next-count{font-size:6.5vw;margin:3px 0}
+.wx-next-label,.wx-next-time{font-size:20px}
+body.night .clock{font-size:13vw;margin:0 0 12px}
+body.night .next .count{font-size:8vw}
+body.night .night-weather{margin-top:10px}
+.saver-clock{font-size:10vw}
+.saver-temp{font-size:4vw}
+}
+@media (orientation:landscape) and (max-height:550px){
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) main{padding:6px 28px;grid-row-gap:4px}
+.top .place{font-size:17px}.top .date{font-size:12px;margin-top:2px}
+.forecast-day{padding:3px 1px}.forecast-day .wx-icon{margin:1px 0;font-size:18px}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) #clock{font-size:8vw}
+body:not(.night):not(.weather-view):not(.sleep-view):not(.saver-view) .count{font-size:5vw}
+.prayer .time{font-size:18px;margin-top:3px}.prayer .name{font-size:14px}
+.bottom .audio-info,.bottom .sun-info{margin-top:3px}.controls button{padding:5px 8px}
+.wx-clock,.wx-current{font-size:7vw}.wx-next-count{font-size:5vw}
+.wx-week .forecast-day{padding:4px 1px}.wx-week .wx-icon{font-size:22px}
+}
 </style></head><body><main id="displayContent">
 <section class="weather-panel" id="weatherPanel"><div class="wx-place">OAKVILLE, ONTARIO</div><div class="wx-clock" id="wxClock">--:--</div><div class="wx-current" id="wxCurrent">--°C</div><div class="wx-description" id="wxDescription">Weather loading…</div><div class="wx-week" id="wxWeek"></div><div class="wx-next"><div class="wx-next-label" id="wxNextLabel">NEXT PRAYER</div><div class="wx-next-count" id="wxNextCount">--:--:--</div><div class="wx-next-time" id="wxNextTime"></div></div></section>
 <div class="sleep-saver" id="sleepSaver"><div class="saver-clock" id="saverClock">--:--</div><div class="saver-temp" id="saverTemp">--°C</div></div>
